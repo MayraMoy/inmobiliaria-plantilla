@@ -90,6 +90,35 @@ export const SORT_OPTIONS = [
   { value: 'newest', label: 'Más recientes' },
 ]
 
+export const BUY_PRICE_MAP = {
+  '0-100000': [0, 100000],
+  '100000-180000': [100000, 180000],
+  '180000-250000': [180000, 250000],
+  '250000+': [250001, Infinity],
+}
+
+export const RENT_PROPERTY_TYPES = [
+  { value: '', label: 'Todos los tipos' },
+  { value: 'casas', label: 'Casas' },
+  { value: 'departamentos', label: 'Departamentos' },
+  { value: 'locales', label: 'Locales y oficinas' },
+]
+
+export const RENT_PRICE_RANGES = [
+  { value: '', label: 'Cualquier precio' },
+  { value: '0-450000', label: 'Hasta $ 450.000' },
+  { value: '450000-700000', label: '$ 450.000 a $ 700.000' },
+  { value: '700000-950000', label: '$ 700.000 a $ 950.000' },
+  { value: '950000+', label: 'Más de $ 950.000' },
+]
+
+export const RENT_PRICE_MAP = {
+  '0-450000': [0, 450000],
+  '450000-700000': [450000, 700000],
+  '700000-950000': [700000, 950000],
+  '950000+': [950001, Infinity],
+}
+
 export const BUY_FILTER_FIELDS = [
   {
     key: 'type',
@@ -163,3 +192,13 @@ export const BUY_FILTER_FIELDS = [
     group: 'Estado y orden',
   },
 ]
+
+export const RENT_FILTER_FIELDS = BUY_FILTER_FIELDS.map((field) => {
+  if (field.key === 'type') {
+    return { ...field, options: RENT_PROPERTY_TYPES }
+  }
+  if (field.key === 'priceRange') {
+    return { ...field, options: RENT_PRICE_RANGES }
+  }
+  return field
+})

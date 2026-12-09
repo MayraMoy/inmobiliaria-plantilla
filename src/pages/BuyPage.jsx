@@ -1,8 +1,10 @@
 import { BuyFiltersBar } from '../components/buy/BuyFiltersBar'
 import { PropertyCard } from '../components/properties/PropertyCard'
 import { Pagination } from '../components/ui/Pagination'
-import { useBuyFilters } from '../hooks/useBuyFilters'
+import { BUY_FILTER_FIELDS, BUY_PRICE_MAP } from '../data/buyFilters'
+import { SALE_PROPERTIES } from '../data/properties'
 import { usePagination } from '../hooks/usePagination'
+import { usePropertyFilters } from '../hooks/usePropertyFilters'
 
 export default function BuyPage() {
   const {
@@ -15,7 +17,7 @@ export default function BuyPage() {
     isMobileFiltersOpen,
     openMobileFilters,
     closeMobileFilters,
-  } = useBuyFilters()
+  } = usePropertyFilters(SALE_PROPERTIES, BUY_PRICE_MAP)
 
   const { currentPage, totalPages, paginatedItems, goToPage, resetPage } =
     usePagination(filteredProperties, 6)
@@ -44,6 +46,10 @@ export default function BuyPage() {
         isMobileFiltersOpen={isMobileFiltersOpen}
         onOpenMobileFilters={openMobileFilters}
         onCloseMobileFilters={closeMobileFilters}
+        fields={BUY_FILTER_FIELDS}
+        countSingular="inmueble a la venta"
+        countPlural="inmuebles a la venta"
+        searchAriaLabel="Buscar propiedades en venta"
       />
 
       <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">

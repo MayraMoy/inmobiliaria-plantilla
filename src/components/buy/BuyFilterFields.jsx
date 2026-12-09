@@ -58,14 +58,17 @@ function FilterSelect({ field, value, onChange, isMobile = false }) {
   )
 }
 
-export function BuyFilterFields({ filters, onChange, layout = 'grid' }) {
+export function BuyFilterFields({
+  filters,
+  onChange,
+  layout = 'grid',
+  fields = BUY_FILTER_FIELDS,
+}) {
   if (layout === 'stack') {
     return (
       <div className="flex flex-col gap-5">
         {MOBILE_GROUPS.map((group) => {
-          const groupFields = BUY_FILTER_FIELDS.filter(
-            (field) => field.group === group,
-          )
+          const groupFields = fields.filter((field) => field.group === group)
 
           return (
             <div key={group}>
@@ -92,7 +95,7 @@ export function BuyFilterFields({ filters, onChange, layout = 'grid' }) {
 
   return (
     <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
-      {BUY_FILTER_FIELDS.map((field) => (
+      {fields.map((field) => (
         <FilterSelect
           key={field.key}
           field={field}

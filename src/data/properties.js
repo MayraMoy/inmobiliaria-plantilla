@@ -307,11 +307,167 @@ export const SALE_PROPERTIES = [
   },
 ]
 
-const seenIds = new Set()
-export const ALL_PROPERTIES = [...FEATURED_PROPERTIES, ...SALE_PROPERTIES].filter(
-  (property) => {
-    if (seenIds.has(property.id)) return false
-    seenIds.add(property.id)
-    return true
+export const RENT_PROPERTIES = [
+  ...FEATURED_PROPERTIES.filter((p) => p.operation === 'Alquilar'),
+  {
+    id: 'alquiler-depto-1-hab-centro',
+    title: 'Departamento 1 dormitorio luminoso',
+    operation: 'Alquilar',
+    operationPath: '/alquilar',
+    type: 'Departamentos',
+    typeKey: 'departamentos',
+    price: '$ 490.000 / mes',
+    priceValue: 490000,
+    expenses: 78000,
+    location: 'Centro, Bv. San Juan 650',
+    mapQuery: 'Bv. San Juan 650, Córdoba, Argentina',
+    zone: 'Centro',
+    area: '46 m²',
+    rooms: 2,
+    bedrooms: 1,
+    bathrooms: 1,
+    garages: 0,
+    ageYears: 5,
+    image: comprar1HabImg,
+    gallery: [comprar1HabImg, cocinaAlquilerImg, banoImg],
+    description:
+      'Departamento en alquiler muy luminoso con balcón al frente, cocina separada equipada con alacenas y dormitorio con placard empotrado.',
+    features: [
+      'Balcón al frente',
+      'Cocina separada',
+      'Placard completo',
+      'Seguridad',
+    ],
   },
-)
+  {
+    id: 'alquiler-depto-2-hab-general-paz',
+    title: 'Departamento 2 dormitorios con cochera',
+    operation: 'Alquilar',
+    operationPath: '/alquilar',
+    type: 'Departamentos',
+    typeKey: 'departamentos',
+    price: '$ 680.000 / mes',
+    priceValue: 680000,
+    expenses: 105000,
+    location: 'General Paz, Lima 920',
+    mapQuery: 'Lima 920, Barrio General Paz, Córdoba, Argentina',
+    zone: 'General Paz',
+    area: '74 m²',
+    rooms: 3,
+    bedrooms: 2,
+    bathrooms: 1,
+    garages: 1,
+    ageYears: 3,
+    image: comprar2HabImg,
+    gallery: [comprar2HabImg, cocinaComedorImg, otroBanoImg, cocheraImg],
+    description:
+      'Amplio departamento de 2 dormitorios en Barrio General Paz. Cuenta con living-comedor espacioso, cocina integrada, baño completo y cochera cubierta.',
+    features: [
+      'Cochera cubierta',
+      'Pisos de madera',
+      'Excelente ventilación',
+      'Ascensor',
+    ],
+  },
+  {
+    id: 'alquiler-casa-zona-norte',
+    title: 'Casa 3 dormitorios con jardín',
+    operation: 'Alquilar',
+    operationPath: '/alquilar',
+    type: 'Casas',
+    typeKey: 'casas',
+    price: '$ 920.000 / mes',
+    priceValue: 920000,
+    expenses: 0,
+    location: 'Zona Norte, Urca',
+    mapQuery: 'Barrio Urca, Córdoba, Argentina',
+    zone: 'Zona Norte',
+    area: '175 m²',
+    rooms: 5,
+    bedrooms: 3,
+    bathrooms: 2,
+    garages: 2,
+    ageYears: 10,
+    image: casaPrincipalImg,
+    gallery: [casaPrincipalImg, cocinaCasaComprarImg, patioImg, cocheraImg],
+    description:
+      'Casa familiar en alquiler en Zona Norte. Tres dormitorios, dos baños completos, cocina-comedor amplia, patio verde y cochera doble.',
+    features: [
+      'Patio verde',
+      'Cochera doble',
+      'Sin expensas',
+      'Entorno residencial',
+    ],
+  },
+  {
+    id: 'alquiler-casa-zona-sur',
+    title: 'Chalet en alquiler con patio y galería',
+    operation: 'Alquilar',
+    operationPath: '/alquilar',
+    type: 'Casas',
+    typeKey: 'casas',
+    price: '$ 850.000 / mes',
+    priceValue: 850000,
+    expenses: 0,
+    location: 'Zona Sur, Jardín Espinosa',
+    mapQuery: 'Barrio Jardín Espinosa, Córdoba, Argentina',
+    zone: 'Zona Sur',
+    area: '190 m²',
+    rooms: 5,
+    bedrooms: 3,
+    bathrooms: 2,
+    garages: 1,
+    ageYears: 14,
+    image: casaAltImg,
+    gallery: [casaAltImg, cocinaComedorImg, patioAmplioImg, otroBanoImg],
+    description:
+      'Cómodo chalet en zona tranquila de Zona Sur. Ambientes amplios y bien distribuidos, galería con asador y patio arbolado.',
+    features: [
+      'Galería con asador',
+      'Patio arbolado',
+      'Sin expensas',
+      'Cochera cubierta',
+    ],
+  },
+  {
+    id: 'alquiler-oficina-nueva-cordoba',
+    title: 'Local u oficina comercial a estrenar',
+    operation: 'Alquilar',
+    operationPath: '/alquilar',
+    type: 'Locales y oficinas',
+    typeKey: 'locales',
+    price: '$ 610.000 / mes',
+    priceValue: 610000,
+    expenses: 90000,
+    location: 'Nueva Córdoba, Av. Hipólito Yrigoyen',
+    mapQuery: 'Av. Hipólito Yrigoyen, Nueva Córdoba, Córdoba, Argentina',
+    zone: 'Nueva Córdoba',
+    area: '62 m²',
+    rooms: 2,
+    bedrooms: 0,
+    bathrooms: 1,
+    garages: 0,
+    ageYears: 0,
+    image: entradaNegocioImg,
+    gallery: [entradaNegocioImg, negocioImg, banoImg],
+    description:
+      'Espacio comercial a estrenar ideal para estudio profesional, showroom u oficina. Excelente vidriera sobre avenida de alto flujo.',
+    features: [
+      'A estrenar',
+      'Sobre avenida',
+      'Vidriera amplia',
+      'Baño privado',
+    ],
+  },
+]
+
+const seenIds = new Set()
+export const ALL_PROPERTIES = [
+  ...FEATURED_PROPERTIES,
+  ...SALE_PROPERTIES,
+  ...RENT_PROPERTIES,
+].filter((property) => {
+  if (seenIds.has(property.id)) return false
+  seenIds.add(property.id)
+  return true
+})

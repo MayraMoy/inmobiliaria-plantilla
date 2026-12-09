@@ -12,8 +12,12 @@ export function BuyFiltersBar({
   isMobileFiltersOpen,
   onOpenMobileFilters,
   onCloseMobileFilters,
+  fields = BUY_FILTER_FIELDS,
+  countSingular = 'inmueble a la venta',
+  countPlural = 'inmuebles a la venta',
+  searchAriaLabel = 'Buscar propiedades en venta',
 }) {
-  const activeChips = BUY_FILTER_FIELDS.flatMap((field) => {
+  const activeChips = fields.flatMap((field) => {
     const value = filters[field.key]
     if (!value) return []
     const option = field.options.find((opt) => opt.value === value)
@@ -46,7 +50,7 @@ export function BuyFiltersBar({
                 value={filters.query}
                 onChange={(e) => onFilterChange('query', e.target.value)}
                 placeholder="Buscar por ubicación, barrio o características..."
-                aria-label="Buscar propiedades en venta"
+                aria-label={searchAriaLabel}
                 className="h-11 w-full rounded-lg border border-taupe bg-white pr-4 pl-10 text-sm text-obsidian placeholder:text-charcoal/60 transition-colors focus:border-flame focus:outline-none"
               />
             </div>
@@ -96,16 +100,15 @@ export function BuyFiltersBar({
               filters={filters}
               onChange={onFilterChange}
               layout="grid"
+              fields={fields}
             />
           </div>
 
-          {/* Cantidad de inmuebles a la venta + Limpiar en móvil si hay activos */}
+          {/* Cantidad de inmuebles + Limpiar en móvil si hay activos */}
           <div className="mt-4 flex items-center justify-between gap-3">
             <p className="text-sm font-medium text-charcoal">
               <span className="font-bold text-obsidian">{resultsCount}</span>{' '}
-              {resultsCount === 1
-                ? 'inmueble a la venta'
-                : 'inmuebles a la venta'}
+              {resultsCount === 1 ? countSingular : countPlural}
             </p>
 
             {hasActiveFilters && (
@@ -178,6 +181,7 @@ export function BuyFiltersBar({
             filters={filters}
             onChange={onFilterChange}
             layout="stack"
+            fields={fields}
           />
         </div>
 
