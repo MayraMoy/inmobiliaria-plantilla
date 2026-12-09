@@ -14,7 +14,7 @@ export const FOOTER_SERVICES = [
 
 export const FOOTER_CONTACT = [
   { label: 'Dirección', value: 'Av. Principal 420, Centro' },
-  { label: 'Teléfono', value: '+54 9 351 555-0192' },
+  { label: 'Teléfono', value: '+54 9 010 010-1010' },
   { label: 'Email', value: 'contacto@agustinbienes.com' },
   { label: 'Horarios', value: 'Lun a Vie de 9:00 a 18:00 hs' },
 ]

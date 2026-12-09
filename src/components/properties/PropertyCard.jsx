@@ -4,7 +4,10 @@ export function PropertyCard({ property }) {
   const isSale = property.operation === 'Comprar'
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-taupe/50 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <Link
+      to={`/propiedad/${property.id}`}
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-taupe/50 bg-white text-inherit no-underline shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-flame"
+    >
       {/* Imagen */}
       <div className="relative h-56 w-full overflow-hidden">
         <img
@@ -45,16 +48,13 @@ export function PropertyCard({ property }) {
           </span>
         </div>
 
-        <div className="mt-4 pt-1">
-          <Link
-            to={property.operationPath}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-flame no-underline transition-colors hover:text-obsidian"
-          >
+        <div className="mt-auto pt-4">
+          <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-flame transition-colors group-hover:text-obsidian">
             Ver propiedad
             <span aria-hidden="true">→</span>
-          </Link>
+          </span>
         </div>
       </div>
-    </article>
+    </Link>
   )
 }

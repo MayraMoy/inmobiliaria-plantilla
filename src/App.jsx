@@ -1,7 +1,9 @@
 import { Route, Routes } from 'react-router'
 import Footer from './components/Footer'
 import Navbar from './components/Navbar'
+import BuyPage from './pages/BuyPage'
 import HomePage from './pages/HomePage'
+import PropertyDetailPage from './pages/PropertyDetailPage'
 
 function PagePlaceholder({ title }) {
   return (
@@ -18,7 +20,8 @@ function App() {
       <main className="flex-1">
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/comprar" element={<PagePlaceholder title="Comprar" />} />
+          <Route path="/comprar" element={<BuyPage />} />
+          <Route path="/propiedad/:id" element={<PropertyDetailPage />} />
           <Route path="/alquilar" element={<PagePlaceholder title="Alquilar" />} />
           <Route
             path="/servicios"

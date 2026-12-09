@@ -1,9 +1,19 @@
 import alquilerMonoambienteImg from '../assets/alquilerMonoambiente.webp'
+import banoImg from '../assets/baño.webp'
+import casaInteriorImg from '../assets/casa.webp'
 import casaAltImg from '../assets/casas (1).webp'
 import casaPrincipalImg from '../assets/casas.webp'
+import cocheraImg from '../assets/cochera.webp'
+import cocinaAlquilerImg from '../assets/cocinaAlquiler.webp'
+import cocinaComedorImg from '../assets/cocinaComedor.webp'
+import cocinaCasaComprarImg from '../assets/cocinadeCasaComprar.webp'
 import comprar1HabImg from '../assets/comprar1habitacion.webp'
 import comprar2HabImg from '../assets/comprar2Habitaciones.webp'
+import entradaNegocioImg from '../assets/entradaNegocio.webp'
 import negocioImg from '../assets/negocio.webp'
+import otroBanoImg from '../assets/otrobaño.webp'
+import patioImg from '../assets/patio.webp'
+import patioAmplioImg from '../assets/patioAmplio.webp'
 
 export const FEATURED_PROPERTIES = [
   {
@@ -12,12 +22,36 @@ export const FEATURED_PROPERTIES = [
     operation: 'Comprar',
     operationPath: '/comprar',
     type: 'Casas',
+    typeKey: 'casas',
     price: 'USD 165.000',
+    priceValue: 165000,
+    expenses: 0,
     location: 'Zona Norte, Barrio Jardín',
+    mapQuery: 'Barrio Jardín, Córdoba, Argentina',
+    zone: 'Zona Norte',
     area: '185 m²',
+    rooms: 5,
     bedrooms: 3,
     bathrooms: 2,
+    garages: 2,
+    ageYears: 6,
     image: casaPrincipalImg,
+    gallery: [
+      casaPrincipalImg,
+      cocinaCasaComprarImg,
+      patioAmplioImg,
+      cocheraImg,
+      banoImg,
+    ],
+    description:
+      'Excelente casa desarrollada en entorno residencial tranquilo. Cuenta con amplios ventanales que brindan gran luminosidad natural, cocina-comedor integrada, patio parquizado ideal para disfrutar en familia y cochera doble.',
+    features: [
+      'Patio parquizado',
+      'Cochera doble',
+      'Cocina integrada',
+      'Sin expensas',
+      'Escritura inmediata',
+    ],
   },
   {
     id: 'depto-2-hab-centro',
@@ -25,12 +59,30 @@ export const FEATURED_PROPERTIES = [
     operation: 'Comprar',
     operationPath: '/comprar',
     type: 'Departamentos',
+    typeKey: 'departamentos',
     price: 'USD 118.000',
+    priceValue: 118000,
+    expenses: 95000,
     location: 'Centro, Av. Principal 420',
+    mapQuery: 'Av. Colón 420, Córdoba, Argentina',
+    zone: 'Centro',
     area: '78 m²',
+    rooms: 3,
     bedrooms: 2,
     bathrooms: 1,
+    garages: 1,
+    ageYears: 4,
     image: comprar2HabImg,
+    gallery: [comprar2HabImg, cocinaComedorImg, otroBanoImg, cocheraImg],
+    description:
+      'Departamento moderno en ubicación estratégica del Centro, a metros de comercios y transporte. Ambientes cómodos con pisos de madera, cocina equipada con alacenas completas y cochera cubierta incluida.',
+    features: [
+      'Cochera cubierta',
+      'Pisos de madera',
+      'Cocina equipada',
+      'Ascensor',
+      'Apto crédito',
+    ],
   },
   {
     id: 'monoambiente-moderno',
@@ -38,12 +90,29 @@ export const FEATURED_PROPERTIES = [
     operation: 'Alquilar',
     operationPath: '/alquilar',
     type: 'Departamentos',
+    typeKey: 'departamentos',
     price: '$ 420.000 / mes',
+    priceValue: 420000,
+    expenses: 65000,
     location: 'Nueva Córdoba, Piso 4',
+    mapQuery: 'Nueva Córdoba, Córdoba, Argentina',
+    zone: 'Nueva Córdoba',
     area: '36 m²',
+    rooms: 1,
     bedrooms: 1,
     bathrooms: 1,
+    garages: 0,
+    ageYears: 2,
     image: alquilerMonoambienteImg,
+    gallery: [alquilerMonoambienteImg, cocinaAlquilerImg, banoImg],
+    description:
+      'Monoambiente luminoso en el corazón de Nueva Córdoba. Diseño funcional con espacio integrado de estar y descanso, cocina moderna con barra desayunadora y baño completo con excelentes terminaciones.',
+    features: [
+      'Excelente ubicación',
+      'Cocina moderna',
+      'Muy luminoso',
+      'Bajas expensas',
+    ],
   },
   {
     id: 'casa-familiar-cochera',
@@ -51,12 +120,29 @@ export const FEATURED_PROPERTIES = [
     operation: 'Comprar',
     operationPath: '/comprar',
     type: 'Casas',
+    typeKey: 'casas',
     price: 'USD 210.000',
+    priceValue: 210000,
+    expenses: 0,
     location: 'Zona Sur, Los Robles',
+    mapQuery: 'Barrio Los Robles, Córdoba, Argentina',
+    zone: 'Zona Sur',
     area: '220 m²',
+    rooms: 6,
     bedrooms: 3,
     bathrooms: 2,
+    garages: 2,
+    ageYears: 12,
     image: casaAltImg,
+    gallery: [casaAltImg, cocinaCasaComprarImg, patioImg, cocheraImg, otroBanoImg],
+    description:
+      'Sólido chalet familiar en dos plantas ubicado en Los Robles. Amplio living-comedor, tres dormitorios con placares, dos baños completos, patio verde con galería y cochera para dos vehículos.',
+    features: [
+      'Dos plantas',
+      'Cochera para 2 autos',
+      'Patio con galería',
+      'Sin expensas',
+    ],
   },
   {
     id: 'depto-1-hab-balcon',
@@ -64,12 +150,29 @@ export const FEATURED_PROPERTIES = [
     operation: 'Comprar',
     operationPath: '/comprar',
     type: 'Departamentos',
+    typeKey: 'departamentos',
     price: 'USD 84.500',
+    priceValue: 84500,
+    expenses: 72000,
     location: 'General Paz, Piso 6',
+    mapQuery: 'Barrio General Paz, Córdoba, Argentina',
+    zone: 'General Paz',
     area: '48 m²',
+    rooms: 2,
     bedrooms: 1,
     bathrooms: 1,
+    garages: 0,
+    ageYears: 0,
     image: comprar1HabImg,
+    gallery: [comprar1HabImg, cocinaComedorImg, banoImg],
+    description:
+      'Unidad a estrenar en General Paz, ideal para vivienda o renta. Dormitorio con placard, living-comedor luminoso, cocina separada y terminaciones de primera calidad.',
+    features: [
+      'A estrenar',
+      'Placard completo',
+      'Cocina separada',
+      'Seguridad 24 hs',
+    ],
   },
   {
     id: 'local-comercial-esquina',
@@ -77,11 +180,138 @@ export const FEATURED_PROPERTIES = [
     operation: 'Alquilar',
     operationPath: '/alquilar',
     type: 'Locales y oficinas',
+    typeKey: 'locales',
     price: '$ 790.000 / mes',
-    location: 'Área Comercial, Local 2',
+    priceValue: 790000,
+    expenses: 110000,
+    location: 'Centro, Local 2',
+    mapQuery: 'Centro, Córdoba, Argentina',
+    zone: 'Centro',
     area: '95 m²',
+    rooms: 2,
     bedrooms: 0,
     bathrooms: 1,
+    garages: 0,
+    ageYears: 8,
     image: negocioImg,
+    gallery: [negocioImg, entradaNegocioImg, banoImg],
+    description:
+      'Local comercial con gran exposición sobre arteria principal. Planta libre de 95 m², depósito auxiliar, baño adaptado y vidriera de piso a techo.',
+    features: [
+      'Gran visibilidad',
+      'Vidriera amplia',
+      'Depósito auxiliar',
+      'Zona comercial',
+    ],
   },
 ]
+
+export const SALE_PROPERTIES = [
+  ...FEATURED_PROPERTIES.filter((p) => p.operation === 'Comprar'),
+  {
+    id: 'casa-minimalista-diseno',
+    title: 'Casa moderna de diseño abierto',
+    operation: 'Comprar',
+    operationPath: '/comprar',
+    type: 'Casas',
+    typeKey: 'casas',
+    price: 'USD 245.000',
+    priceValue: 245000,
+    expenses: 130000,
+    location: 'Zona Norte, Valle Escondido',
+    mapQuery: 'Valle Escondido, Córdoba, Argentina',
+    zone: 'Zona Norte',
+    area: '240 m²',
+    rooms: 5,
+    bedrooms: 3,
+    bathrooms: 3,
+    garages: 2,
+    ageYears: 0,
+    image: casaInteriorImg,
+    gallery: [
+      casaInteriorImg,
+      cocinaCasaComprarImg,
+      patioAmplioImg,
+      otroBanoImg,
+      cocheraImg,
+    ],
+    description:
+      'Propiedad a estrenar de líneas contemporáneas en barrio con seguridad. Espacios integrados de doble altura, cocina con isla, tres dormitorios (principal en suite) y amplio jardín.',
+    features: [
+      'A estrenar',
+      'Barrio con seguridad',
+      'Suite principal',
+      'Cochera doble',
+      'Jardín amplio',
+    ],
+  },
+  {
+    id: 'local-vidriera-centro',
+    title: 'Local comercial con amplia vidriera',
+    operation: 'Comprar',
+    operationPath: '/comprar',
+    type: 'Locales y oficinas',
+    typeKey: 'locales',
+    price: 'USD 142.000',
+    priceValue: 142000,
+    expenses: 85000,
+    location: 'Centro, Galería Norte',
+    mapQuery: 'Galería Norte, Córdoba, Argentina',
+    zone: 'Centro',
+    area: '88 m²',
+    rooms: 2,
+    bedrooms: 0,
+    bathrooms: 1,
+    garages: 1,
+    ageYears: 18,
+    image: entradaNegocioImg,
+    gallery: [entradaNegocioImg, negocioImg, banoImg],
+    description:
+      'Excelente oportunidad de inversión comercial en pleno Centro. Local con frente vidriado, espacio de atención al público, oficina privada, baño y cochera en el edificio.',
+    features: [
+      'Frente vidriado',
+      'Oficina privada',
+      'Cochera incluida',
+      'Alto tránsito',
+    ],
+  },
+  {
+    id: 'terreno-amplio-parque',
+    title: 'Lote residencial con entorno verde',
+    operation: 'Comprar',
+    operationPath: '/comprar',
+    type: 'Terrenos y lotes',
+    typeKey: 'terrenos',
+    price: 'USD 68.000',
+    priceValue: 68000,
+    expenses: 45000,
+    location: 'Zona Sur, Altos del Sur',
+    mapQuery: 'Zona Sur, Córdoba, Argentina',
+    zone: 'Zona Sur',
+    area: '450 m²',
+    rooms: 0,
+    bedrooms: 0,
+    bathrooms: 0,
+    garages: 0,
+    ageYears: 0,
+    image: patioAmplioImg,
+    gallery: [patioAmplioImg, patioImg],
+    description:
+      'Lote plano de 450 m² listo para construir en urbanización consolidada de Zona Sur. Cuenta con todos los servicios subterráneos, calles pavimentadas y entorno arbolado.',
+    features: [
+      '450 m² totales',
+      'Servicios subterráneos',
+      'Listo para escriturar',
+      'Calles pavimentadas',
+    ],
+  },
+]
+
+const seenIds = new Set()
+export const ALL_PROPERTIES = [...FEATURED_PROPERTIES, ...SALE_PROPERTIES].filter(
+  (property) => {
+    if (seenIds.has(property.id)) return false
+    seenIds.add(property.id)
+    return true
+  },
+)
