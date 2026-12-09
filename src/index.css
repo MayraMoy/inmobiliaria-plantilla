@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FFFCF2;
+  --color-taupe: #CCC5B9;
+  --color-charcoal: #403D39;
+  --color-obsidian: #252422;
+  --color-flame: #EB5E28;
+
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-hero-zoom: hero-zoom 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-hero-enter: hero-enter 0.6s ease-out both;
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-zoom {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+:root {
+  --text: #403D39;
+  --text-h: #252422;
+  --bg: #ffffff;
+  --border: #CCC5B9;
+  --code-bg: rgba(204, 197, 185, 0.35);
+  --accent: #EB5E28;
+  --accent-bg: rgba(235, 94, 40, 0.1);
+  --accent-border: rgba(235, 94, 40, 0.5);
+  --social-bg: rgba(204, 197, 185, 0.3);
+  --shadow:
+    rgba(37, 36, 34, 0.1) 0 10px 15px -3px, rgba(37, 36, 34, 0.05) 0 4px 6px -2px;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
